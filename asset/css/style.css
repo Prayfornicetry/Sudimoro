@@ -1,0 +1,195 @@
+/* ==========================================================================
+   STYLE.CSS - WARUNG TONGSENG AYAM SUDIMORO
+   Palet Warna:
+   - Kecap Pekat: #3B1D0E
+   - Rempah Hangat: #5E2E14
+   - Kunyit Emas (Kuah Tongseng): #D97706 / #F59E0B
+   - Cabai Rawit: #B91C1C
+   - Santan Hangat: #FFFBEB
+   ========================================================================== */
+
+:root {
+    --color-kecap: #3B1D0E;
+    --color-rempah: #5E2E14;
+    --color-kunyit: #D97706;
+    --color-kunyit-muda: #F59E0B;
+    --color-cabai: #B91C1C;
+    --color-santan: #FFFBEB;
+    --color-kemiri: #FEF3C7;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: var(--color-kecap);
+    overflow-x: hidden;
+}
+
+/* Latar Belakang Hero Bergradasi Kuah Santan & Kunyit Lembut */
+.hero-bg {
+    background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(185, 28, 28, 0.06), transparent 45%),
+                linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+}
+
+/* Ornamen Cahaya Rempah Mengambang */
+.spice-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    z-index: -1;
+    animation: floatSlow 8s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    top: 4rem;
+    right: -3rem;
+    width: 24rem;
+    height: 24rem;
+    background: rgba(217, 119, 6, 0.18);
+}
+
+.orb-2 {
+    bottom: 2rem;
+    left: -3rem;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(185, 28, 28, 0.10);
+    animation-delay: 2s;
+}
+
+@keyframes floatSlow {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-20px) scale(1.06); }
+}
+
+/* Animasi Scroll Reveal Elegan */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 120ms; }
+.delay-200 { transition-delay: 240ms; }
+.delay-300 { transition-delay: 360ms; }
+
+/* Efek Garis Bawah Animasi pada Link Navigasi */
+.nav-link {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-kunyit), var(--color-cabai));
+    transition: width 0.35s ease;
+    border-radius: 999px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Frame Gambar Hero dengan Efek Glow Hangat */
+.hero-frame {
+    box-shadow: 0 25px 50px -12px rgba(59, 29, 14, 0.25),
+                0 0 0 1px rgba(217, 119, 6, 0.2);
+}
+
+/* Kartu Melayang pada Hero */
+.floating-badge {
+    animation: floatBadge 4.5s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Efek Hover Pilar Keunggulan */
+.pillar-card {
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-kunyit);
+    box-shadow: 0 14px 28px -8px rgba(217, 119, 6, 0.18);
+}
+
+/* Galeri Foto & Overlay Nuansa Kecap Rempah */
+.gallery-img {
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    background: linear-gradient(to top, rgba(59, 29, 14, 0.90) 0%, rgba(94, 46, 20, 0.35) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* Efek Hover Kartu Menu */
+.menu-card {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--color-kunyit);
+    box-shadow: 0 20px 35px -10px rgba(59, 29, 14, 0.16);
+}
+
+/* Efek Muncul Kartu Ulasan Baru */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.review-new {
+    animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Kustomisasi Scrollbar Nuansa Kunyit & Kecap */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-santan);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-kunyit), var(--color-rempah));
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-kecap);
+}

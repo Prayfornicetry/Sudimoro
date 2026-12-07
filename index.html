@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Tongseng Ayam Sudimoro</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Warna Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kecap: '#3B1D0E',
+                        rempah: '#5E2E14',
+                        kunyit: '#D97706',
+                        kunyitMuda: '#F59E0B',
+                        cabai: '#B91C1C',
+                        santan: '#FFFBEB',
+                        kemiri: '#FEF3C7',
+                        pure: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Terpisah di folder asset/css -->
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body class="font-sans antialiased selection:bg-kunyit selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGASI STICKY ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white/90 backdrop-blur-md border-b border-kunyit/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <img src="asset/img/logo.jpeg" 
+                         alt="Logo Tongseng Ayam Sudimoro" 
+                         class="w-11 h-11 rounded-full object-cover shadow-md group-hover:scale-105 transition-transform duration-300 border border-kunyit/40">
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-kecap block leading-none">Tongseng Ayam Sudimoro</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-kunyit font-bold">Warung tongseng ayam kampung</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tentang" class="nav-link text-sm font-semibold text-rempah hover:text-kunyit transition-colors">Tentang</a>
+                    <a href="#galeri" class="nav-link text-sm font-semibold text-rempah hover:text-kunyit transition-colors">Foto Sajian</a>
+                    <a href="#menu" class="nav-link text-sm font-semibold text-rempah hover:text-kunyit transition-colors">Daftar Menu</a>
+                    <a href="#ulasan" class="nav-link text-sm font-semibold text-rempah hover:text-kunyit transition-colors">Ulasan</a>
+                    <a href="#kontak" class="nav-link text-sm font-semibold text-rempah hover:text-kunyit transition-colors">Alamat & Kontak</a>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <a href="#kontak" class="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-kecap to-rempah text-white text-sm font-semibold hover:from-kunyit hover:to-amber-600 transition-all duration-300 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-kunyitMuda"></i>
+                        <span>Pesan Sekarang</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-kecap hover:bg-santan transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-kunyit/30 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#tentang" class="mobile-link block py-2 text-base font-semibold text-kecap hover:text-kunyit">Tentang Warung</a>
+            <a href="#galeri" class="mobile-link block py-2 text-base font-semibold text-kecap hover:text-kunyit">Foto Sajian</a>
+            <a href="#menu" class="mobile-link block py-2 text-base font-semibold text-kecap hover:text-kunyit">Daftar Menu</a>
+            <a href="#ulasan" class="mobile-link block py-2 text-base font-semibold text-kecap hover:text-kunyit">Ulasan Pelanggan</a>
+            <a href="#kontak" class="mobile-link block py-2 text-base font-semibold text-kecap hover:text-kunyit">Alamat & Kontak</a>
+            <div class="pt-2">
+                <a href="#kontak" class="mobile-link block w-full text-center py-3 rounded-full bg-kecap text-white font-semibold hover:bg-kunyit transition-colors">
+                    Pesan & Reservasi Tempat
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-bg overflow-hidden">
+        <div class="spice-orb orb-1"></div>
+        <div class="spice-orb orb-2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 reveal active">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-kemiri/80 border border-kunyit/40 text-rempah text-xs font-bold tracking-wider uppercase shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-cabai animate-ping"></span>
+                        <span>Resep Warisan • Masak Dadakan di Atas Wajan</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-kecap leading-[1.15]">
+                        Gurih Kuah Rempah <span class="italic font-normal text-kunyit">Tongseng Ayam</span> Sudimoro.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-rempah/85 leading-relaxed max-w-xl">
+                        Perpaduan potongan ayam kampung pilihan, kuah santan kunyit yang kaya rempah, manis legit kecap tradisional, segar irisan kol & tomat, serta pedas nendang cabai rawit utuh.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#menu" class="btn-glow px-7 py-3.5 rounded-full bg-gradient-to-r from-kecap to-rempah text-white font-semibold hover:from-kunyit hover:to-amber-600 transition-all duration-300 shadow-lg flex items-center space-x-2">
+                            <span>Lihat Daftar Menu</span>
+                            <i class="fa-solid fa-utensils text-sm text-kunyitMuda"></i>
+                        </a>
+                        <a href="#tentang" class="px-7 py-3.5 rounded-full bg-white text-kecap border-2 border-kunyit/40 hover:bg-santan font-semibold transition-all duration-300">
+                            Cerita Racikan Kami
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-kunyit/30 max-w-md">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-kecap">100%</p>
+                            <p class="text-xs text-rempah/75 font-medium mt-1">Ayam Segar Pilihan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-kecap">4.9<span class="text-kunyit text-lg">★</span></p>
+                            <p class="text-xs text-rempah/75 font-medium mt-1">Rating Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cabai">15+</p>
+                            <p class="text-xs text-rempah/75 font-medium mt-1">Rempah Alami</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 reveal delay-200">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <div class="hero-frame rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-kemiri aspect-[4/3]">
+                            <img src="asset/img/tampak depan.jpeg" 
+                                 alt="Semangkuk Tongseng Ayam Sudimoro Hangat" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="floating-badge hidden sm:flex items-center space-x-4 absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-kunyit/30">
+                            <div class="w-12 h-12 rounded-xl bg-kemiri flex items-center justify-center text-cabai text-xl">
+                                <i class="fa-solid fa-fire-burner"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-kecap">Dimasak Segar Per Porsi</p>
+                                <p class="text-xs text-rempah/75">Tingkat pedas bisa disesuaikan selera</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TENTANG KAMI (ABOUT) ==================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-santan">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal">
+                    <div class="space-y-4">
+                        <img src="asset/img/tampak dalam.jfif" 
+                             alt="Suasana Warung Tongseng Ayam Sudimoro" 
+                             class="rounded-2xl shadow-md w-full h-64 sm:h-72 object-cover border-4 border-white">
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-kecap to-rempah text-santan shadow-md border border-kunyit/30">
+                            <p class="font-serif italic text-lg leading-snug text-kemiri">"Aroma tumisan bawang, wangi daun jeruk, dan gurih kuah kunyit yang selalu bikin rindu pulang."</p>
+                        </div>
+                    </div>
+                    <div class="pt-8 space-y-4">
+                        <img src="asset/img/MASAK.jpeg" 
+                             alt="Racikan Rempah Kuning Tongseng Sudimoro" 
+                             class="rounded-2xl shadow-md w-full h-80 sm:h-96 object-cover border-4 border-white">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6 reveal delay-200">
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-kunyit">Tentang Warung Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kecap leading-tight">
+                        Warung Tongseng Ayam Sudimoro Bantul
+                    </h2>
+                    <p class="text-rempah/90 leading-relaxed">
+                        <strong>Warung Tongseng Ayam Sudimoro</strong> adalah Tongseng legend sejak 1965, warung makan legendaris di Bantul, Yogyakarta. Warung ini terkenal dengan tongseng dan gulai ayam kampungnya yang lezat. Warung makan ini juga sudah menjadi salah satu icon Makanan Khas di Bantul Yogyakarta.
+                    </p>
+                    <p class="text-rempah/90 leading-relaxed">
+                        Setiap porsi tongseng dimasak langsung di atas wajan panas saat Anda memesan—memastikan irisan kol tetap renyah, tomat merah segar, dan daging ayam empuk meresap sempurna dengan kecap manis pilihan.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="pillar-card p-4 rounded-2xl bg-white border border-kunyit/30 shadow-sm">
+                            <i class="fa-solid fa-mortar-pestle text-kunyit text-xl mb-2"></i>
+                            <h3 class="font-bold text-sm text-kecap">Bumbu Ulek Asli</h3>
+                            <p class="text-xs text-rempah/75 mt-1">Kunyit, kemiri, dan rempah segar diracik setiap pagi.</p>
+                        </div>
+                        <div class="pillar-card p-4 rounded-2xl bg-white border border-kunyit/30 shadow-sm">
+                            <i class="fa-solid fa-pepper-hot text-cabai text-xl mb-2"></i>
+                            <h3 class="font-bold text-sm text-kecap">Pedas Sesuai Selera</h3>
+                            <p class="text-xs text-rempah/75 mt-1">Mulai dari tidak pedas, sedang, hingga pedas rawit.</p>
+                        </div>
+                        <div class="pillar-card p-4 rounded-2xl bg-white border border-kunyit/30 shadow-sm">
+                            <i class="fa-solid fa-drumstick-bite text-rempah text-xl mb-2"></i>
+                            <h3 class="font-bold text-sm text-kecap">Ayam Empuk Gurih</h3>
+                            <p class="text-xs text-rempah/75 mt-1">Daging ayam kampung & pejantan segar bebas amis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERI FOTO ==================== -->
+    <section id="galeri" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-kunyit">Galeri Hidangan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kecap mt-2">
+                    Sajian Hangat Menggugah Selera
+                </h2>
+                <p class="text-rempah/75 mt-3 text-sm sm:text-base">
+                    Potret kelezatan menu andalan dan kehangatan suasana bersantap di Warung Tongseng Ayam Sudimoro.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Foto 1 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal">
+                    <img src="asset/img/tongseng.jpeg" 
+                         alt="Tongseng Ayam Spesial Sudimoro" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">Tongseng Ayam</p>
+                            <p class="text-xs text-white/90">Kuah santan pekat dengan irisan kol & tomat segar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal delay-100">
+                    <img src="asset/img/gulai.jpeg" 
+                         alt="Gulai Ayam Kampung" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">Gulai Ayam</p>
+                            <p class="text-xs text-white/90">Sensasi gurih kuah santan pekat dengan irisan kol & tomat segar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal delay-200">
+                    <img src="asset/img/tempe koro.jpeg" 
+                         alt="Tempe Koro Bacem" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">Tempe Koro</p>
+                            <p class="text-xs text-white/90">Tempe koro bacem rasa manis legit gula merah dan gurih</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 4 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal">
+                    <img src="asset/img/tehhd.webp" 
+                         alt="Teh Hangat atau Es" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">TEH HANGAT/ES</p>
+                            <p class="text-xs text-white/90">Racikan teh yang berbeda dari biasanya, yang wangi, sepet, legi, dan kental</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 5 (Perbaikan typo overflow-hidden) -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal delay-100">
+                    <img src="asset/img/jeruk.jfif" 
+                         alt="Jeruk Hangat atau Es" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">JERUK HANGAT/ES</p>
+                            <p class="text-xs text-white/90">Perasan jeruk peras, manis segar tanpa pemanis buatan, menyegarkan tenggorokan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 6 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-santan reveal delay-200">
+                    <img src="asset/img/wajan.jpeg" 
+                         alt="Dapur Wajan Panas Sudimoro" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex items-end p-6">
+                        <div class="text-white transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-lg font-semibold text-kemiri">Wajan Api Besar</p>
+                            <p class="text-xs text-white/90">Aroma smoky dari arang, khas masakan wajan yang menggoda selera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DAFTAR MENU INTERAKTIF ==================== -->
+    <section id="menu" class="py-20 lg:py-28 bg-santan">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-kunyit">Pilihan Sajian</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kecap mt-2">
+                    Daftar Menu Warung Sudimoro
+                </h2>
+                <p class="text-rempah/80 mt-3 text-sm sm:text-base">
+                    Harga bersahabat dengan porsi mengenyangkan dan cita rasa rempah otentik.
+                </p>
+            </div>
+
+            <!-- Filter Tab Kategori -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button data-filter="semua" class="menu-tab active px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-kecap text-white shadow-md">
+                    Semua Menu
+                </button>
+                <button data-filter="tongseng" class="menu-tab px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-rempah border border-kunyit/40 hover:bg-kemiri/50">
+                    Aneka Tongseng & Gulai
+                </button>
+                <button data-filter="minuman" class="menu-tab px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-rempah border border-kunyit/40 hover:bg-kemiri/50">
+                    Minuman Segar
+                </button>
+                <button data-filter="tambahan" class="menu-tab px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-rempah border border-kunyit/40 hover:bg-kemiri/50">
+                    Menu Tambahan
+                </button>
+            </div>
+
+            <!-- Grid Kartu Menu -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item Menu 1 -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="tongseng">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/tongseng.jpeg" 
+                                 alt="Tongseng Ayam Kampung" 
+                                 class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cabai text-white text-[11px] font-bold shadow">Favorit Utama</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Tongseng Ayam Kampung</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 19.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Potongan daging ayam fillet empuk dimasak dengan kuah santan kunyit, kecap manis, irisan kol, tomat, dan cabai rawit.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Level Pedas: 0 - 5</span>
+                        <span class="text-kunyit font-semibold">Aneka Tongseng</span>
+                    </div>
+                </div>
+
+                <!-- Item Menu 2 -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="tongseng">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/tongseng+nasi.jpeg" 
+                                 alt="Tongseng Ayam Kampung + Nasi" 
+                                 class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-kecap text-kunyitMuda text-[11px] font-bold shadow">Spesial</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Tongseng Ayam Kampung</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 22.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Ayam kampung pilihan yang gurih alami dipadukan bumbu rempah pekat warisan Sudimoro dan taburan bawang goreng.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Termasuk Nasi Putih</span>
+                        <span class="text-kunyit font-semibold">Aneka Tongseng</span>
+                    </div>
+                </div>
+
+                <!-- Item Menu 3 -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="tongseng">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/gulai+nasi.jpeg" 
+                                 alt="Gulai Ayam Kampung" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Gulai Ayam Kampung</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 22.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Ayam kampung pilihan yang gurih alami dipadukan bumbu rempah pekat warisan Sudimoro dan taburan bawang goreng.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Termasuk Nasi Putih</span>
+                        <span class="text-kunyit font-semibold">Aneka Gulai</span>
+                    </div>
+                </div>
+
+                <!-- Item Menu 4 (Tempe Koro: Muncul di Semua Menu & Menu Tambahan) -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="tambahan">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/tempe koro.jpeg" 
+                                 alt="Tempe Koro" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Tempe Koro</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 2.500</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Tempe koro bacem rasa manis legit gula merah dan gurih
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Digoreng</span>
+                        <span class="text-kunyit font-semibold">Menu Tambahan</span>
+                    </div>
+                </div>
+
+                <!-- Item Menu Tambahan Khusus (Nasi Putih: Hanya muncul saat tab Menu Tambahan diklik) -->
+                <div class="menu-card hidden bg-white rounded-2xl p-5 border border-kunyit/25 flex-col justify-between" data-category="tambahan" data-only-tab="true">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/Nasi Putih.PNG" 
+                                 alt="Nasi Putih" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Nasi Putih</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 3.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Nasi Putih dari padi yang dikelola dengan baik alias bahan premium
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Dikukus</span>
+                        <span class="text-kunyit font-semibold">Menu Tambahan</span>
+                    </div>
+                </div>
+                
+                <!-- Item Menu 5 -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="minuman">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/tehhd.webp" 
+                                 alt="Teh Hangat atau Es" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Teh</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 3.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Racikan teh yang berbeda dari biasanya, yang wangi, sepet, legi, dan kental khas yang diseduh bersama gula batu asli.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>Panas / Es</span>
+                        <span class="text-kunyit font-semibold">Minuman Segar</span>
+                    </div>
+                </div>
+
+                <!-- Item Menu 6 -->
+                <div class="menu-card bg-white rounded-2xl p-5 border border-kunyit/25 flex flex-col justify-between" data-category="minuman">
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden h-48 mb-4 bg-kemiri">
+                            <img src="asset/img/jeruk.jfif" 
+                                 alt="Jeruk Peras" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-kecap">Jeruk Peras</h3>
+                            <span class="font-bold text-kunyit whitespace-nowrap">Rp 3.000</span>
+                        </div>
+                        <p class="text-sm text-rempah/80 mt-2 leading-relaxed">
+                            Perasan jeruk peras, manis segar tanpa pemanis buatan, menyegarkan tenggorokan setelah menyantap tongseng pedas.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-santan flex justify-between items-center text-xs text-rempah/70">
+                        <span>100% Jeruk Asli</span>
+                        <span class="text-kunyit font-semibold">Minuman Segar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ULASAN PELANGGAN ==================== -->
+    <section id="ulasan" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-kunyit">Kata Pelanggan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kecap mt-2">
+                    Ulasan & Testimoni Pengunjung
+                </h2>
+                <p class="text-rempah/75 mt-3 text-sm sm:text-base">
+                    Cerita kepuasan para penikmat kuliner yang telah mencicipi hangatnya Tongseng Ayam Sudimoro.
+                </p>
+            </div>
+
+            <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <!-- Ulasan 1 -->
+                <div class="review-card p-6 rounded-2xl bg-santan border border-kunyit/30 shadow-sm reveal">
+                    <div class="flex items-center space-x-1 text-kunyit mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-rempah/90 text-sm leading-relaxed italic mb-5">
+                        "Kuah tongsengnya juara banget! Bumbunya medok, kunyit dan rempahnya berasa tapi nggak bikin enek. Potongan ayamnya juga besar-besar dan empuk."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-kecap text-kunyitMuda flex items-center justify-center font-bold text-sm">BW</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-kecap">Bambang Wijaya</h4>
+                            <p class="text-xs text-rempah/65">Pelanggan Setia • Google Review</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ulasan 2 -->
+                <div class="review-card p-6 rounded-2xl bg-santan border border-kunyit/30 shadow-sm reveal delay-100">
+                    <div class="flex items-center space-x-1 text-kunyit mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-rempah/90 text-sm leading-relaxed italic mb-5">
+                        "Paling suka pesan tongseng ayam kampung pedas sedang. Dimasaknya dadakan jadi pas sampai meja masih ngebul dan kolnya masih krenyes segar."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-kunyit text-white flex items-center justify-center font-bold text-sm">SR</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-kecap">Siti Rahmawati</h4>
+                            <p class="text-xs text-rempah/65">Pecinta Kuliner • Lokal Guide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ulasan 3 -->
+                <div class="review-card p-6 rounded-2xl bg-santan border border-kunyit/30 shadow-sm reveal delay-200">
+                    <div class="flex items-center space-x-1 text-kunyit mb-3 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-rempah/90 text-sm leading-relaxed italic mb-5">
+                        "Harga mahasiswa tapi rasa bintang lima! Warungnya bersih, pelayanan ramah, dan es teh gula batunya wangi banget. Pasti balik lagi bareng keluarga."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-cabai text-white flex items-center justify-center font-bold text-sm">AP</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-kecap">Andika Pratama</h4>
+                            <p class="text-xs text-rempah/65">Pengunjung Akhir Pekan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ALAMAT, SOSIAL MEDIA & KONTAK ==================== -->
+    <section id="kontak" class="py-20 lg:py-28 bg-kecap text-santan relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-kunyit/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-6 space-y-8 reveal">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.22em] text-kunyitMuda">Kunjungi Warung Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">
+                            Alamat, Jam Buka & Kontak Pesanan
+                        </h2>
+                        <p class="text-kemiri/80 mt-3 text-sm sm:text-base leading-relaxed">
+                            Mampir langsung untuk menikmati tongseng hangat langsung dari wajan, atau hubungi kami untuk pesanan katering dan acara keluarga.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Alamat -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-rempah border border-kunyit/40 flex items-center justify-center text-kunyitMuda shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Alamat Warung</h3>
+                                <p class="text-sm text-kemiri/80 mt-1 leading-relaxed">
+                                    Jl. Jend. Sudirman No.59B, Nyangkringan, Bantul, Kec. Bantul, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55711
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Jam Operasional -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-rempah border border-kunyit/40 flex items-center justify-center text-kunyitMuda shrink-0 mt-1">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Jam Operasional</h3>
+                                <p class="text-sm text-kemiri/80 mt-1">Setiap Hari (Senin – Minggu): 07.00 - 15.00 WIB</p>
+                                <p class="text-xs text-kunyitMuda mt-0.5">*Buka terus kecuali hari libur besar/nasional</p>
+                            </div>
+                        </div>
+
+                        <!-- Kontak Telepon & WA -->
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-rempah border border-kunyit/40 flex items-center justify-center text-kunyitMuda shrink-0 mt-1">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">WhatsApp & Telepon</h3>
+                                <p class="text-sm text-kemiri/80 mt-1">0857-2501-6671 (Pesan Bungkus / Katering)</p>
+                                <p class="text-sm text-kemiri/80">tongsengsudimoro@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tautan Sosial Media -->
+                    <div class="pt-4 border-t border-rempah">
+                        <p class="text-xs uppercase tracking-widest text-kunyitMuda font-bold mb-4">Ikuti Sosial Media Kami</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.instagram.com/tongsengayamsudimoro?cnvx=bmxvNXc0Z292ZTY4" target="_blank" rel="noopener" class="social-pill flex items-center space-x-2 px-4 py-2.5 rounded-full bg-rempah border border-kunyit/30 hover:bg-kunyit hover:text-kecap transition-all text-sm font-medium">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>@tongsengayamsudimoro</span>
+                            </a>
+                            <a href="https://wa.me/6285725016671" target="_blank" rel="noopener" class="social-pill flex items-center space-x-2 px-4 py-2.5 rounded-full bg-rempah border border-kunyit/30 hover:bg-green-600 hover:text-white transition-all text-sm font-medium">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Chat WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peta Lokasi & Tombol Arah -->
+                <div class="lg:col-span-6 reveal delay-200">
+                    <div class="rounded-3xl overflow-hidden border-4 border-rempah shadow-2xl bg-rempah">
+                        <div class="aspect-[16/11] w-full relative">
+                            <iframe 
+                                title="Peta Lokasi Warung Tongseng Ayam Sudimoro"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15808.351203141183!2d110.3116824871582!3d-7.885882599999983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7aff5603a36a6d%3A0x9d6e6dee25d6d511!2sWarung%20Tongseng%20Ayam%20Sudimoro!5e0!3m2!1sid!2sid!4v1796456747064!5m2!1sid!2sid" 
+                                class="w-full h-full border-0 filter contrast-105"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="p-5 bg-rempah flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div>
+                                <p class="font-serif font-bold text-white text-base">Warung Tongseng Ayam Sudimoro</p>
+                                <p class="text-xs text-kemiri/75">Tersedia area parkir luas untuk motor dan mobil</p>
+                            </div>
+                            <a href="https://maps.app.goo.gl/XSVn8kiaknsziCNs9" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-kunyit text-kecap font-bold text-xs hover:bg-kunyitMuda transition-colors whitespace-nowrap shadow">
+                                <i class="fa-solid fa-diamond-turn-right mr-1.5"></i> Petunjuk Arah
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#241007] text-kemiri/70 py-8 border-t border-rempah">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bowl-food text-kunyitMuda"></i>
+                <span class="font-serif font-bold text-white text-sm">Warung Tongseng Ayam Sudimoro</span>
+            </div>
+            <p>&copy; 2026 Warung Tongseng Ayam Sudimoro. Cita Rasa Rempah Asli Nusantara.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Terpisah di folder asset/js -->
+    <script src="asset/js/script.js"></script>
+</body>
+</html>
